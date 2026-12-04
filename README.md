@@ -7,7 +7,7 @@ Open `index.html` for Traditional Chinese or `index.en.html` for English. The si
 - `index.html` and `index.en.html` are the site entry points. Their styles, scripts, and portrait live in `pages/home/`.
 - `pages/` contains separate folders for skills, research, projects, and the journal. A page’s own styles, scripts, and images live in its folder, with images under `assets/`.
 - `shared/` contains the site layout, reusable card and detail styles, and the favicon. The homepage also uses the WTM logo and its styles from `pages/wtm/`.
-- Image folders are ignored by Git. A deployment needs those files to be supplied separately.
+- Keep the images used by the site with their pages so they can be published with the HTML. The unused TCSE conference photo is excluded from Git.
 
 ## Add a journal post
 
