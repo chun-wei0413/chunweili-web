@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Rethinking Inheritance and Composition through Go’s Struct Embedding | Frank Li</title>
+  <link rel="icon" href="../../../../shared/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../shared/site.css">
+  <link rel="stylesheet" href="../../../../shared/detail.css">
+  <link rel="stylesheet" href="../../journal.css">
+  <link rel="alternate" hreflang="zh-Hant" href="./index.html">
+  <link rel="alternate" hreflang="en" href="./index.en.html">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <aside class="sidebar">
+    <a class="site-brand" href="../../../../index.en.html"><span class="brand-mark" aria-hidden="true">俊</span><span><strong>Frank Li</strong><small>Personal Website</small></span></a>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a class="nav-link" href="../../../../index.en.html"><span class="nav-icon" aria-hidden="true">⌂</span>Home</a>
+      <a class="nav-link active" href="../../index.en.html"><span class="nav-icon" aria-hidden="true">▤</span>Research Journal</a>
+    </nav>
+    <nav class="language-nav" aria-label="Language">
+      <a href="./index.html" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+      <a href="./index.en.html" lang="en" hreflang="en" aria-current="page">English</a>
+    </nav>
+  </aside>
+  <main id="main" class="page-content">
+    <article class="detail-article journal-article">
+      <a class="entry-link" href="../../index.en.html">← Back to the research journal</a>
+      <header>
+        <p class="overline">Research Journal · Software Design</p>
+        <h1>Rethinking Inheritance and Composition through Go’s Struct Embedding</h1>
+        <p class="detail-meta">Frank Li · <time datetime="2026-12-04">December 4, 2026</time></p>
+      </header>
+      <div class="article-body">
+        <p>While working on a personal project in Go recently, I ran into a few design questions that sent me back to one of my favorite books: <a href="https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610"><cite>Design Patterns: Elements of Reusable Object-Oriented Software</cite></a>. Its four authors are often called the Gang of Four, or GoF. In the introduction, they write: <q lang="en">Favor object composition over class inheritance.</q> Go has no traditional class inheritance like Java’s <code>extends</code>. That got me thinking: when would we actually reach for inheritance in software development?</p>
+        <p>GoF writes: <q lang="en">The two common techniques for reusing functionality in object-oriented systems are class inheritance and object composition.</q> As the book explains, class inheritance establishes the relationship between parent and child classes at compile time. It is straightforward to use and makes it easier for a subclass to adapt inherited behavior. That dependency can also limit flexibility and reuse, since subclasses can be affected by implementation details in the parent class. Class hierarchies can become harder to manage as they grow. Composition connects objects through their interfaces and can make it possible to swap implementations at runtime. GoF calls this “black-box reuse”: callers use a component through its interface without depending on its internals. The system’s behavior still depends on how the components work together, so those interfaces need care. The authors also write: <q lang="en">Favoring object composition over class inheritance helps you keep each class encapsulated and focused on one task. Your classes and class hierarchies will remain small and will be less likely to grow into unmanageable monsters.</q></p>
+        <p>Go supports reuse through struct embedding. It can look like inheritance, but the embedded field is still part of a composite type. It does not create Java’s subclass relationship. GoF also writes: <q lang="en">Ideally, you shouldn't have to create new components to achieve reuse. You should be able to get all the functionality you need just by assembling existing components through object composition. But this is rarely the case, because the set of available components is never quite rich enough in practice. Reuse by inheritance makes it easier to make new components that can be composed with old ones. Inheritance and object composition thus work together.</q> My reading is that inheritance and composition each have a place, and they can work together.</p>
+        <p>I like Go because it feels simple and direct to write; Java can feel more formal and indirect. When reading code, though, I sometimes miss the way Java’s class hierarchies let me quickly see how different roles relate. Thinking in terms of objects may help people understand a system, though I’m not sure whether that explains why object-oriented programming became mainstream. Design patterns can help with recurring problems, but some add a layer of indirection that feels at odds with Go’s style. I’m curious why Go’s designers chose a path different from traditional object-oriented design. The trade-offs behind those choices are what make language design so interesting to me.</p>
+        <figure class="journal-image">
+          <a href="./assets/go-java-comparison.png"><img src="./assets/go-java-comparison.png" alt="Go struct embedding on the left and Java extends on the right. Both examples let BackendDeveloper call the Developer code review method." loading="lazy"></a>
+          <figcaption>Go struct embedding (left) and Java class inheritance (right). Select the image to open it at full size.</figcaption>
+        </figure>
+      </div>
+      <footer class="detail-footer" aria-labelledby="references-title">
+        <p><strong id="references-title">References (1)</strong> · [1] Gamma, E., Helm, R., Johnson, R., &amp; Vlissides, J. (1995). <a class="entry-link" href="https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610"><cite>Design Patterns: Elements of Reusable Object-Oriented Software</cite></a>. Addison-Wesley.</p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

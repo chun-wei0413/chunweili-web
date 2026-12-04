@@ -1,0 +1,26 @@
+.project-card { position: relative; margin-top: 10px; padding: 20px 21px 16px; border: 1px solid var(--line); border-radius: 6px; background: rgba(255,255,255,.56); transition: border-color .2s, background-color .2s, box-shadow .2s, transform .2s; }
+.project-card:has(.card-link) { padding-right: 48px; }
+.project-card:has(.card-link):is(:hover, :focus-within) { border-color: #82a38b; background: #fff; box-shadow: 0 7px 19px #243c2e16; }
+.card-link::before { position: absolute; inset: 0; z-index: 1; border-radius: inherit; content: ""; }
+.project-card:has(.card-link)::after { position: absolute; top: 17px; right: 15px; color: var(--green-dark); font: 17px/1 monospace; pointer-events: none; content: "↗" / ""; transition: transform .22s; }
+.project-card:has(.card-link:focus-visible) { outline: 2px solid var(--green-dark); outline-offset: 3px; }
+.project-card:has(.card-link:focus-visible)::after { transform: translate(2px, -2px); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card:has(.card-link):hover { transform: translateY(-3px); }
+  .project-card:has(.card-link):hover::after { transform: translate(2px, -2px); }
+}
+.project-heading { display: flex; align-items: center; gap: 13px; }
+.project-index { align-self: flex-start; padding-top: 3px; color: #8aa18c; font-family: "DM Mono", monospace; font-size: 10px; }
+.project-heading h3 { margin: 0 0 3px; font-size: 13px; font-weight: 600; }
+.project-heading p { margin: 0; color: #828b83; font-size: 10px; }
+.project-type { margin-left: auto; padding: 5px 8px; border-radius: 20px; background: var(--pale-green); color: var(--green-dark); font-size: 9px; white-space: nowrap; }
+.author-credit { background: #ddede0; color: #254f32; font-weight: 700; }
+.project-card > p { margin: 14px 0 12px; color: #657068; font-size: 11px; line-height: 1.9; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { padding: 4px 7px; border: 1px solid #e5e9e2; border-radius: 3px; color: #7d887e; font-family: "DM Mono", monospace; font-size: 8px; }
+.project-card .project-date, .detail-article .project-date { margin: 8px 0; color: #5f6d63; font: 11px/1.55 "DM Mono", monospace; }
+@media (max-width: 640px) {
+  .project-card { padding: 17px 14px 14px; }
+  .project-heading { flex-wrap: wrap; gap: 7px; }
+  .project-type { font-size: 8px; }
+}

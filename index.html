@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f7f2">
+    <meta name="description" content="李俊威的個人網站，分享軟體工程、AI 應用與研究紀錄。">
+    <title>李俊威｜個人網站</title>
+    <link rel="icon" href="./shared/assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./shared/site.css">
+    <link rel="stylesheet" href="./shared/cards.css">
+    <link rel="stylesheet" href="./pages/home/home.css">
+    <link rel="stylesheet" href="./pages/wtm/wtm.css">
+    <link rel="alternate" hreflang="zh-Hant" href="./index.html">
+    <link rel="alternate" hreflang="en" href="./index.en.html">
+    <script src="./pages/home/home.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳至主要內容</a>
+    <aside class="sidebar">
+      <a class="site-brand" href="#home" aria-label="李俊威的個人網站首頁">
+        <span class="brand-mark">俊</span>
+        <span><strong>李俊威</strong><small>個人網站</small></span>
+      </a>
+      <nav class="side-nav" aria-label="主要導覽">
+        <a class="nav-link active" href="#home"><span class="nav-icon">⌂</span>主頁</a>
+        <a class="nav-link" href="./pages/journal/index.html"><span class="nav-icon">▤</span>研究日誌</a>
+      </nav>
+      <nav class="language-nav" aria-label="網站語言">
+        <a href="./index.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">中文</a>
+        <a href="./index.en.html" lang="en" hreflang="en">English</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="https://www.linkedin.com/in/frank-li-a9569b206" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/chun-wei0413" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <small>© <span id="year">2026</span> 李俊威</small>
+      </div>
+    </aside>
+
+    <main id="main" class="page-content">
+      <section class="home-section" id="home">
+        <div class="page-kicker"><span>個人網站</span><span class="kicker-line"></span><span>台灣・台北</span></div>
+        <section class="intro-block" aria-labelledby="intro-title">
+          <div class="intro-copy">
+            <h1 id="intro-title">李俊威 <span lang="en">Frank Li</span></h1>
+            <p class="intro-role" lang="en"><span aria-hidden="true">&gt;_</span> Applied AI &amp; Software Engineer</p>
+            <p class="intro-text">我的專長是軟體工程、物件導向程式設計與軟體架構。我喜歡寫程式，也喜歡研究新技術。我擅長把剛學到的技術用在實際問題上，通常會先做一個小型 PoC（概念驗證），確認想法是否可行。</p>
+            <div class="intro-links">
+              <a class="primary-link" href="#projects">看看我的專案 <span>↓</span></a>
+              <a class="quiet-link" href="#research">研究與發表</a>
+              <a class="skill-page-button" href="./pages/skills/index.html">技能樹 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="profile-photo">
+            <img src="./pages/home/assets/favor.jpeg" alt="李俊威">
+          </div>
+        </section>
+
+        <section class="content-section education-section" id="education" aria-labelledby="education-title">
+          <div class="section-heading">
+            <div><p class="section-label">01 / 學習歷程</p><h2 id="education-title">學歷</h2></div>
+            <p>一路從軟體工程基礎，走到 AI 與系統的交會處。</p>
+          </div>
+          <article class="education-card">
+            <span class="education-date">2024 — 2026</span>
+            <div><h3>國立臺北科技大學</h3><p>資訊工程研究所・碩士</p><small>研究方向：軟體工程、軟體架構、AI、AI 輔助軟體工程</small></div>
+          </article>
+          <article class="education-card">
+            <span class="education-date">2020 — 2024</span>
+            <div><h3>輔仁大學</h3><p>資訊工程學系・學士</p></div>
+          </article>
+        </section>
+
+        <section class="content-section projects-section" id="projects" aria-labelledby="projects-title">
+          <div class="section-heading">
+            <div><p class="section-label">02 / 專案</p><h2 id="projects-title">個人專案</h2></div>
+          </div>
+          <article class="project-card">
+            <div class="project-heading"><img class="wtm-logo wtm-logo-card" src="./pages/wtm/assets/wtm-logo.svg" alt="" width="118" height="36"><div><h3><a class="card-link" href="./pages/wtm/index.html">WTM</a></h3><p>迷因語意搜尋系統</p></div><span class="project-type">AI 應用</span></div>
+            <p class="project-date"><time datetime="2026-10">Oct 2026</time> – Present</p>
+            <p>用自然語言描述情境或心情，透過向量與關鍵字混合檢索，從迷因資料中找出合適的回應。</p>
+            <div class="tags"><span>Java</span><span>Spring Boot</span><span>React</span><span>PostgreSQL</span><span>RAG</span></div>
+          </article>
+        </section>
+
+        <section class="content-section" id="research" aria-labelledby="research-title">
+          <div class="section-heading">
+            <div><p class="section-label">03 / 研究</p><h2 id="research-title">研究與發表</h2></div>
+          </div>
+          <article class="project-card">
+            <div class="project-heading"><h3><a class="card-link" href="./pages/thesis/index.html">以模式語言提示詞為基礎之 AI 軟體架構導向程式碼生成研究：以 DCI 架構為例</a></h3><span class="project-type">碩士論文</span></div>
+            <p>用模式語言提示詞引導 AI 生成與重構程式碼，再用 JavaParser 驗證程式碼是否符合指定架構。</p>
+          </article>
+          <article class="project-card">
+            <div class="project-heading"><h3><a class="card-link" href="./pages/tcse-2024/index.html">基於邊緣運算居家微服務之計算資源管理系統</a></h3><span class="project-type author-credit">TCSE 2024 · 第一作者</span></div>
+            <p class="project-date"><time datetime="2024-03">Mar 2024</time> – <time datetime="2024-07">Jul 2024</time></p>
+            <p>探討能否利用閒置的居家物聯網裝置，提供邊緣運算資源。</p>
+          </article>
+          <article class="project-card">
+            <div class="project-heading"><h3><a class="card-link" href="./pages/ezkanban/index.html">ezKanban</a></h3><span class="project-type">實驗室研究專案</span></div>
+            <p class="project-date"><time datetime="2024-07">Jul 2024</time> – <time datetime="2026-08">Aug 2026</time></p>
+            <p>國立臺北科技大學軟體系統實驗室的研究專案。團隊以即時協作看板為實作場景，研究近年常見的軟體設計與開發方法，並觀察它們如何在同一套系統中搭配使用。例如，以領域驅動設計（DDD）與整潔架構組織程式碼，以 CQRS 分開讀寫責任，並以事件溯源記錄狀態變更。開發過程也採用測試驅動開發（TDD）。</p>
+            <div class="tags"><span>Java</span><span>Spring Boot</span><span>Kafka</span><span>DDD</span></div>
+          </article>
+        </section>
+        <footer class="page-footer"><a href="#home">回到頁首 ↑</a></footer>
+      </section>
+
+      
+    </main>
+  </body>
+</html>

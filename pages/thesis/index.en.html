@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f7f2">
+    <title>A Pattern Language Prompt-Based Approach to AI Code Generation for Software Architecture: A Case Study of DCI Architecture | Chun-Wei Li</title>
+    <link rel="icon" href="../../shared/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../shared/site.css">
+    <link rel="stylesheet" href="../../shared/detail.css">
+    <link rel="alternate" hreflang="zh-Hant" href="./index.html">
+    <link rel="alternate" hreflang="en" href="./index.en.html">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <aside class="sidebar">
+      <a class="site-brand" href="../../index.en.html"><span class="brand-mark" aria-hidden="true">俊</span><span><strong>Chun-Wei Li</strong><small>Personal Website</small></span></a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="../../index.en.html"><span class="nav-icon" aria-hidden="true">⌂</span>Home</a>
+        <a class="nav-link" href="../journal/index.en.html"><span class="nav-icon" aria-hidden="true">▤</span>Research Journal</a>
+      </nav>
+      <nav class="language-nav" aria-label="Language">
+        <a href="./index.html" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+        <a href="./index.en.html" lang="en" hreflang="en" aria-current="page">English</a>
+      </nav>
+    </aside>
+    <main id="main" class="page-content">
+      <article class="detail-article">
+        <a class="entry-link" href="../../index.en.html#research">← Back to research and publications</a>
+        <header>
+          <p class="overline">Master’s Thesis · 2026</p>
+          <h1>A Pattern Language Prompt-Based Approach to AI Code Generation for Software Architecture: A Case Study of DCI Architecture</h1>
+          <p class="detail-meta">M.S. in Computer Science and Information Engineering, National Taipei University of Technology · Advisor: <span lang="zh-Hant">鄭有進</span></p>
+        </header>
+        <p lang="zh-Hant">以模式語言提示詞為基礎之 AI 軟體架構導向程式碼生成研究：以 DCI 架構為例</p>
+      <section aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Abstract</h2>
+        <p class="detail-meta"><strong>Keywords:</strong> AI Code Generation, Pattern Language, Software Architecture, Domain-Driven Design, Data-Context-Interaction</p>
+        <p>This study investigates how to constrain artificial intelligence (AI) to generate code that conforms to a specified software architecture for aggregate root implementations. For aggregate root implementation within Domain-Driven Design (DDD), our laboratory has developed two architectural styles, both based on Event Sourcing, ensuring that all state changes and reconstructions of the aggregate root are realized through domain events. The first style, which centralizes state and behavior within the aggregate root, is referred to as the Event Sourced (ES) style. The second style, based on the concept of Data-Context-Interaction (DCI), separates the state and behavior of the aggregate root into independent components through separation of concerns and is referred to as the ES-DCI style. Both the AI-Scrum and ezKanban systems examined in this study are based on Domain-Driven Design, Clean Architecture, and Command Query Responsibility Segregation (CQRS).</p>
+        <p>As the ezKanban system gradually incorporated the ES and ES-DCI architectural styles during software architecture research, its aggregate root implementation became increasingly complex. When switching between architectural styles is required for teaching or demonstration purposes, the continuous evolution of system functionality makes it difficult to revert the system to an earlier ES-style implementation through version control alone, while manual refactoring requires substantial effort. Therefore, based on the two aforementioned systems and considering the non-deterministic nature of AI code generation, this study explores how a Pattern Language approach can be used to constrain AI so that it generates code conforming to a specified architecture using different Pattern Language prompts.</p>
+        <p>This study employs skill-based mechanisms to package Pattern Language prompts. To address the inability of existing Pattern Language prompts to support the ES-DCI aggregate root architecture, a solution is proposed that enables AI to generate systems with the desired aggregate root architecture directly from requirement specifications. In addition, a refactoring skill is designed to transform existing code between the two aggregate root architectures and to resolve a design issue in ezKanban in which the use case layer depends on ES-DCI-specific implementations during refactoring. Furthermore, both skills are equipped with deterministic architecture compliance verification gates. These gates perform automated checks on aggregate root structures and the dependencies of the use case layer on the ES-DCI style using JavaParser-based Abstract Syntax Tree (AST) rules, thereby transforming architecture compliance checking from a manual review bottleneck into an automated verification process.</p>
+        <p>Experimental results demonstrate that the proposed approach, which integrates Pattern Language prompts, skills, and mechanized architecture verification, enables AI to consistently generate and refactor code conforming to two distinct aggregate root architectures.</p>
+      </section>
+        <footer class="detail-footer"><a class="entry-link" href="https://hdl.handle.net/11296/rwta59">View in Taiwan’s National Digital Library of Theses and Dissertations ↗</a></footer>
+      </article>
+    </main>
+  </body>
+</html>

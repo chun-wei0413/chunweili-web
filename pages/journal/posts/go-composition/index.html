@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>從 Go 的 struct embedding 回頭看繼承與組合 | Frank Li</title>
+  <link rel="icon" href="../../../../shared/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../shared/site.css">
+  <link rel="stylesheet" href="../../../../shared/detail.css">
+  <link rel="stylesheet" href="../../journal.css">
+  <link rel="alternate" hreflang="zh-Hant" href="./index.html">
+  <link rel="alternate" hreflang="en" href="./index.en.html">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <aside class="sidebar">
+    <a class="site-brand" href="../../../../index.html"><span class="brand-mark" aria-hidden="true">俊</span><span><strong>李俊威</strong><small>個人網站</small></span></a>
+    <nav class="side-nav" aria-label="主要導覽">
+      <a class="nav-link" href="../../../../index.html"><span class="nav-icon" aria-hidden="true">⌂</span>主頁</a>
+      <a class="nav-link active" href="../../index.html"><span class="nav-icon" aria-hidden="true">▤</span>研究日誌</a>
+    </nav>
+    <nav class="language-nav" aria-label="網站語言">
+      <a href="./index.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">中文</a>
+      <a href="./index.en.html" lang="en" hreflang="en">English</a>
+    </nav>
+  </aside>
+  <main id="main" class="page-content">
+    <article class="detail-article journal-article">
+      <a class="entry-link" href="../../index.html">← 返回研究日誌</a>
+      <header>
+        <p class="overline">研究日誌 · 軟體設計</p>
+        <h1>從 Go 的 struct embedding 回頭看繼承與組合</h1>
+        <p class="detail-meta">李俊威 · <time datetime="2026-12-04">2026 年 12 月 4 日</time></p>
+      </header>
+      <div class="article-body">
+        <p>最近在使用 Go 開發自己的專案時，因為遇到一些設計上的問題，讓我重新翻閱書櫃中最喜歡的書之一：《<a href="https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610"><cite>Design Patterns: Elements of Reusable Object-Oriented Software</cite></a>》。這本書由四位研究員與工程師合著，常被稱為 Gang of Four（GoF）。在 Introduction 中，作者提出：<q lang="en">Favor object composition over class inheritance.</q> 但 Go 並不存在 Java <code>extends</code> 那種傳統的類別繼承。這讓我開始思考：在軟體開發中，我們會在什麼情況下使用繼承？</p>
+        <p>GoF 提到：<q lang="en">The two common techniques for reusing functionality in object-oriented systems are class inheritance and object composition.</q> 書中指出，類別繼承在編譯時期就定義了父類別與子類別的關係，使用直接，也較容易修改被重用的實作；但這種依賴會限制彈性與可重用性，子類別也可能受到父類別實作細節的影響。若繼承階層不斷擴大，類別可能變得難以管理。相較之下，物件組合透過物件及其介面建立關係，可以在執行時期使用或替換不同實作，因此通常較有彈性。GoF 將這種方式稱為「black-box reuse」，意思是使用者透過介面使用元件，不必依賴它的內部實作；但系統行為會取決於元件之間的關係，通常也需要仔細設計介面。作者也指出：<q lang="en">Favoring object composition over class inheritance helps you keep each class encapsulated and focused on one task. Your classes and class hierarchies will remain small and will be less likely to grow into unmanageable monsters.</q> 也就是說，偏好組合有助於讓類別保持封裝、專注於單一任務，並降低類別及其繼承階層變得龐大而難以管理的可能性。</p>
+        <p>為了達到重用，Go 提供了 struct embedding。它看起來有些像繼承，但本質上仍是組合，並不會建立 Java 那種子類別與父類別的型別關係。GoF 也寫道：<q lang="en">Ideally, you shouldn't have to create new components to achieve reuse. You should be able to get all the functionality you need just by assembling existing components through object composition. But this is rarely the case, because the set of available components is never quite rich enough in practice. Reuse by inheritance makes it easier to make new components that can be composed with old ones. Inheritance and object composition thus work together.</q> 所以作者並不是主張繼承應該消失，而是認為繼承與組合各有用途，也能互相搭配。</p>
+        <p>我個人很喜歡 Go，因為它寫起來簡單暴力，不像 Java 那麼嚴謹、間接。但在閱讀程式時，我有時覺得 Go 不像 Java 那樣，能從明確的類別階層快速理解各個角色的關係。物件導向或許容易讓人透過物件的概念理解系統，但我不確定這是不是它成為主流的原因。遇到設計問題時，套用 Design Pattern 其實是很好的解法；只是有些設計模式會增加一層間接性，這似乎又和 Go 的風格有些矛盾。我也好奇，Go 的設計者當初為什麼選擇走一條和傳統物件導向設計不同的路。程式語言在設計時做出的取捨，真的很奇妙。</p>
+        <figure class="journal-image">
+          <a href="./assets/go-java-comparison.png"><img src="./assets/go-java-comparison.png" alt="左側是 Go 的 struct embedding，右側是 Java 的 extends。兩個範例都讓 BackendDeveloper 呼叫 Developer 的程式碼審查方法。" loading="lazy"></a>
+          <figcaption>Go 的 struct embedding（左）與 Java 的類別繼承（右）。點圖可看原尺寸。</figcaption>
+        </figure>
+      </div>
+      <footer class="detail-footer" aria-labelledby="references-title">
+        <p><strong id="references-title">參考資料（1 筆）</strong> · [1] Gamma, E., Helm, R., Johnson, R., &amp; Vlissides, J. (1995). <a class="entry-link" href="https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610"><cite>Design Patterns: Elements of Reusable Object-Oriented Software</cite></a>. Addison-Wesley.</p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,3 @@
+.project-demo { margin: 26px 0 0; }
+.project-demo img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.project-demo figcaption { margin-top: 8px; color: #515e55; font-size: 13px; }

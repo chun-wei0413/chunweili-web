@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f7f2">
+    <title>以模式語言提示詞為基礎之 AI 軟體架構導向程式碼生成研究：以 DCI 架構為例｜李俊威</title>
+    <link rel="icon" href="../../shared/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../shared/site.css">
+    <link rel="stylesheet" href="../../shared/detail.css">
+    <link rel="alternate" hreflang="zh-Hant" href="./index.html">
+    <link rel="alternate" hreflang="en" href="./index.en.html">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳至主要內容</a>
+    <aside class="sidebar">
+      <a class="site-brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">俊</span><span><strong>李俊威</strong><small>個人網站</small></span></a>
+      <nav class="side-nav" aria-label="主要導覽">
+        <a class="nav-link active" href="../../index.html"><span class="nav-icon" aria-hidden="true">⌂</span>主頁</a>
+        <a class="nav-link" href="../journal/index.html"><span class="nav-icon" aria-hidden="true">▤</span>研究日誌</a>
+      </nav>
+      <nav class="language-nav" aria-label="網站語言">
+        <a href="./index.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">中文</a>
+        <a href="./index.en.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </aside>
+    <main id="main" class="page-content">
+      <article class="detail-article">
+        <a class="entry-link" href="../../index.html#research">← 返回研究與發表</a>
+        <header>
+          <p class="overline">碩士論文 · 2026</p>
+          <h1>以模式語言提示詞為基礎之 AI 軟體架構導向程式碼生成研究：以 DCI 架構為例</h1>
+          <p class="detail-meta">國立臺北科技大學資訊工程系碩士班｜指導教授：鄭有進 博士</p>
+        </header>
+        <p lang="en">A Pattern Language Prompt-Based Approach to AI Code Generation for Software Architecture: A Case Study of DCI Architecture</p>
+      <section aria-labelledby="abstract-title">
+        <h2 id="abstract-title">摘要</h2>
+        <p class="detail-meta"><strong>關鍵詞：</strong>AI 程式碼生成、模式語言、軟體架構、領域驅動設計、Data-Context-Interaction</p>
+        <p>本研究探討如何約束 AI 在聚合根的實作上產出特定軟體架構之程式碼。對於領域驅動設計中的聚合根實作，本實驗室開發出兩種架構，皆基於事件溯源（Event Sourcing），使聚合根的所有狀態變更與重建皆透過領域事件來實現。第一種將狀態與行為集中於聚合根，稱為事件溯源式（Event Sourced，簡稱 ES）風格，而另一種則依資料、情境、互動（Data-Context-Interaction，DCI）的概念，透過關注點分離將聚合根的狀態與行為分離至獨立元件稱之為 ES-DCI 風格。本研究中的 AI-Scrum 與 ezKanban 兩個系統皆套用領域驅動設計、整潔架構以及命令與查詢責任分離模式。</p>
+        <p>由於 ezKanban 系統於軟體架構研究過程中逐步導入 ES 與 ES-DCI 架構，導致聚合根實作日益複雜。當為了教學或展示而需要在不同風格間切換時，因功能演化使得系統難以直接透過版本控管工具回復至早期的 ES 風格，人工重構往往需要耗費極大的心力。因此，本研究基於上述兩個系統，並針對 AI 程式碼生成的非決定性（non-deterministic）特性，探討如何透過模式語言方法約束 AI，使其能依不同模式語言提示詞產出指定架構的程式碼。</p>
+        <p>本研究使用技能包裝以模式語言為基礎的提示詞，針對既有模式語言提示詞無法支援第二種聚合根提出解決方法，使其可依需求規格產出指定聚合根架構的系統。另外，設計一種技能使其依既有程式碼於兩種聚合根架構間進行重構，並解決 ezKanban 在重構時，使用案例層對於 ES-DCI 風格依賴的設計問題。最後，兩種技能皆配置決定性的架構合規驗證閘門，以基於 JavaParser 之 AST 規則對聚合根的結構與使用案例層對於 ES-DCI 風格的依賴進行機械性檢查，使架構合規檢查從人工審查瓶頸轉為機械化驗證流程。</p>
+        <p>實驗結果顯示，本研究結合模式語言提示詞、技能與機械化架構驗證，使 AI 穩定生成與重構兩種不同聚合根架構的程式碼。</p>
+      </section>
+        <footer class="detail-footer"><a class="entry-link" href="https://hdl.handle.net/11296/rwta59">前往臺灣博碩士論文知識加值系統 ↗</a></footer>
+      </article>
+    </main>
+  </body>
+</html>

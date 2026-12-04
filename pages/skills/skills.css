@@ -1,0 +1,70 @@
+.skills-back { margin: 32px 0 0; }
+.skills-section { padding-top: 18px; }
+.skills-tree { --branch-line: #719783; --twig: 28px; --branch-signal: #b0f0c6; padding: clamp(16px, 4vw, 34px); border: 1px solid #334b40; border-radius: 12px; background: radial-gradient(circle, #59796755 1px, transparent 1px) 0 0 / 19px 19px, linear-gradient(150deg, #243a30, #162720); }
+.skill-root { position: relative; z-index: 1; width: fit-content; max-width: 100%; margin-inline: auto; padding: 12px 22px; border: 1px solid #75a287; border-radius: 8px; background: #1b2d24; color: #e3f8e9; text-align: center; }
+.skill-root-mark { display: block; line-height: 1; }
+.skill-root h1 { margin: 5px 0; font-size: clamp(17px, 3vw, 23px); }
+.skill-root p { margin: 0; color: #e3efe5; font-size: 12px; }
+.skill-branches { margin: 0; padding: 26px 0 0; list-style: none; }
+.skill-limb { position: relative; padding-bottom: 12px; }
+.skill-limb::before { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--branch-line); content: ""; }
+.skill-limb:first-child::before { top: -26px; }
+.skill-limb:last-child::before { bottom: auto; height: 24px; }
+.skill-limb:not(.core-limb)::after { position: absolute; top: 20px; left: 50%; width: 9px; height: 9px; border: 2px solid #21362b; border-radius: 50%; background: var(--branch-line); transform: translateX(-42%); content: ""; }
+.skill-limb:has(.skill-branch[open]):not(.core-limb)::after { background: var(--branch-signal); box-shadow: 0 0 10px #b0f0c69c; }
+.skill-branch { position: relative; width: calc(50% - var(--twig)); border: 1px solid #bacdc0; border-radius: 8px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.right-limb .skill-branch { margin-left: calc(50% + var(--twig)); }
+.skill-limb:not(.core-limb) .skill-branch::before { position: absolute; top: 24px; width: var(--twig); height: 2px; background: var(--branch-line); content: ""; }
+.left-limb .skill-branch::before { left: 100%; }
+.right-limb .skill-branch::before { right: 100%; }
+.core-limb .skill-branch { width: min(100%, 560px); margin-inline: auto; border: 2px solid #6e917b; background: #fafffb; box-shadow: 0 3px 12px #243c2e14; }
+.skill-branch > summary { display: flex; min-height: 48px; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 7px; color: var(--green-dark); font-size: 13px; font-weight: 700; list-style: none; cursor: pointer; }
+.skill-branch summary::-webkit-details-marker { display: none; }
+.skill-branch summary:hover { background: #e9f2eb; }
+.skill-branch summary:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 3px; }
+.skill-branch[open] { border-color: #82a38b; }
+.skill-branch[open] > summary { background: #eff7f1; }
+.skill-branch[data-transition="opening"] { box-shadow: 0 0 16px #b0f0c64d; }
+.skill-branch[data-transition="opening"]::before { animation: branch-trace 330ms ease-out both; }
+.left-limb .skill-branch::before { transform-origin: right center; }
+.right-limb .skill-branch::before { transform-origin: left center; }
+.skill-branch-content { display: flow-root; }
+.skill-branch[data-transition] .skill-branch-content { overflow: hidden; }
+.skill-branch summary::after { display: grid; flex: 0 0 24px; height: 24px; margin-left: auto; place-items: center; border: 1px solid #b8cbbd; border-radius: 50%; font: 16px/1 sans-serif; content: "+"; }
+.skill-branch[open] summary::after { content: "−"; }
+.skill-branch[data-transition="closing"] summary::after { content: "+"; }
+.core-limb summary { font-size: clamp(14px, 2.5vw, 17px); }
+.skill-focus { padding: 3px 6px; border-radius: 4px; background: #e0eee4; font-size: 10px; white-space: nowrap; }
+.skill-leaves, .architecture-leaves { display: grid; gap: 6px; margin: 0 12px 12px; padding: 0 0 0 13px; border-left: 1px solid var(--branch-line); list-style: none; }
+.skill-leaves li, .architecture-leaves li { position: relative; padding: 5px 8px; border-radius: 5px; background: #edf3ee; font-size: 12px; }
+.skill-branch[data-transition="opening"] li { animation: skill-leaf-enter 220ms ease-out both; }
+.skill-branch[data-transition="opening"] li:nth-child(2) { animation-delay: 30ms; }
+.skill-branch[data-transition="opening"] li:nth-child(3) { animation-delay: 60ms; }
+.skill-branch[data-transition="opening"] li:nth-child(4) { animation-delay: 90ms; }
+.skill-branch[data-transition="opening"] li:nth-child(n+5) { animation-delay: 120ms; }
+@keyframes branch-trace {
+  from { transform: scaleX(.1); background: var(--branch-signal); }
+  to { transform: scaleX(1); background: var(--branch-line); }
+}
+@keyframes skill-leaf-enter {
+  from { opacity: 0; transform: translateX(-7px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.skill-leaves li::before, .architecture-leaves li::before { position: absolute; top: 15px; left: -13px; width: 13px; border-top: 1px solid var(--branch-line); content: ""; }
+.skill-leaves li { display: flex; min-height: 34px; align-items: center; gap: 8px; }
+.skill-leaves img { flex: 0 0 24px; object-fit: contain; }
+.architecture-leaves strong, .architecture-leaves span { display: block; }
+.architecture-leaves span { margin-top: 4px; color: #515e55; line-height: 1.6; }
+.skill-evidence { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0 12px 12px 26px; color: var(--green-dark); font-size: 12px; }
+.skill-evidence a { text-decoration: underline; text-underline-offset: 3px; }
+.certifications { margin-top: 16px; padding: 12px 14px; border: 1px solid #587766; border-radius: 8px; background: #edf3ee; }
+.certifications h3 { margin: 0 0 10px; font-size: 13px; }
+.certifications ul { margin: 0; padding-left: 18px; color: #515e55; font-size: 12px; line-height: 1.8; }
+@media (max-width: 620px) {
+  .skills-tree { --twig: 17px; }
+  .skill-root { margin-inline: 0 auto; text-align: left; }
+  .skill-limb::before, .skill-limb:not(.core-limb)::after { left: 10px; }
+  .skill-limb .skill-branch, .core-limb .skill-branch { width: auto; margin: 0 0 0 calc(10px + var(--twig)); }
+  .left-limb .skill-branch::before { left: auto; right: 100%; transform-origin: left center; }
+  .core-limb .skill-branch::before { position: absolute; top: 24px; right: 100%; width: var(--twig); border-top: 2px solid var(--branch-line); content: ""; }
+}
