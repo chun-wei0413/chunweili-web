@@ -1,8 +1,15 @@
 .wtm-logo { display: block; object-fit: contain; padding: 4px; border-radius: 5px; background: #fff; }
 .wtm-logo-card { width: clamp(78px, 18vw, 118px); height: auto; }
-.wtm-logo-detail { margin-bottom: 16px; max-width: 100%; }
+.wtm-title {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 24px);
+  margin-bottom: 12px;
+}
+.wtm-title h1 { min-width: 0; margin: 0; }
+.wtm-logo-detail { flex: none; width: clamp(80px, 16vw, 156px); height: auto; }
 
-.wtm-architecture { margin: 0; }
+.wtm-architecture { width: min(100%, 60rem); margin: 0; }
 .wtm-architecture a {
   display: block;
   border: 1px solid var(--line);
