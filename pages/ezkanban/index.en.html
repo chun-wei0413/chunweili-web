@@ -36,8 +36,17 @@
         </header>
         <section aria-labelledby="overview-title">
           <h2 id="overview-title">Project Overview</h2>
-          <p>The team built a real-time collaborative Kanban board to study how software design and development practices work together in one system.</p>
-          <p>The project uses Domain-Driven Design and Clean Architecture to organize the code, CQRS to separate reads and writes, and Event Sourcing to record state changes. The team used Test-Driven Development to guide implementation.</p>
+          <p>ezKanban is a real-time collaborative board for agile project management. Team members can move cards, update their progress, and see one another’s changes on a shared board. The project also gives the lab a working system for studying software architecture in a collaborative setting.</p>
+          <p>The project uses Domain-Driven Design (DDD) and Clean Architecture to organize features such as boards, accounts, and teams. CQRS separates editing from queries so the board can read from a model built for display, while Event Sourcing records how domain events change state. The team used Test-Driven Development (TDD) to guide implementation.</p>
+        </section>
+        <section aria-labelledby="editing-title">
+          <h2 id="editing-title">Preventing Concurrent Edits from Overwriting Each Other</h2>
+          <p>Two people can open the same version of a card and save different changes. The system uses optimistic locking to check the version at save time. If someone else has already updated the card, it rejects the save based on the older version and preserves the committed change.</p>
+        </section>
+        <section aria-labelledby="events-title">
+          <h2 id="events-title">Delivering Events Reliably Between Services</h2>
+          <p>Where the system uses a Transactional Outbox, it saves state changes and pending domain events in the same database transaction. If an event cannot be sent to Kafka immediately, the publisher can retry using the stored event record.</p>
+          <p>Downstream services handle events idempotently where duplicates can have side effects. For example, when a creation event arrives again, the service can skip the operation if it has already been applied.</p>
         </section>
         <figure class="project-demo">
           <a href="assets/ezkanban-demo.png"><img src="assets/ezkanban-demo.png" alt="ezKanban demo interface" loading="lazy"></a>

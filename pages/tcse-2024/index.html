@@ -31,13 +31,22 @@
         <header>
           <p class="overline">TCSE 2024 <strong class="project-type author-credit">第一作者</strong></p>
           <h1>基於邊緣運算居家微服務之計算資源管理系統</h1>
-            <p class="project-date"><time datetime="2024-03">Mar 2024</time> – <time datetime="2024-07">Jul 2024</time></p>
+          <p class="project-date"><time datetime="2024-03">Mar 2024</time> – <time datetime="2024-07">Jul 2024</time></p>
           <p class="detail-meta">第 20 屆台灣軟體工程研討會</p>
         </header>
         <section aria-labelledby="overview-title">
-        <h2 id="overview-title">專案介紹</h2>
-        <p>這項研究探討一個問題：家中的物聯網裝置閒置時，能不能運用它們剩餘的運算能力，作為邊緣運算資源？CRMS Edge Home 以居家環境為場景，探索讓既有裝置在原有用途之外參與運算的可行性。</p>
-      </section>
+          <h2 id="overview-title">專案介紹</h2>
+          <p>居家影片可能拍到家人的活動，上傳雲端會有隱私顧慮，為了在家中分析影片而添購專用電腦也有成本。CRMS Edge Home 探討如何把影片分析工作分給多台小型裝置，讓影片和分析結果都留在本地。</p>
+        </section>
+        <section aria-labelledby="prototype-title">
+          <h2 id="prototype-title">三台樹莓派完成本地姿勢辨識</h2>
+          <p>TCSE 2024 論文展示的原型由一台 Raspberry Pi 5 與兩台 Raspberry Pi 4 組成。Pi 5 接收影片並分派工作，三台裝置都能執行姿勢辨識。系統將處理結果保存在本地，並透過儀表板顯示任務清單與各裝置的運算負載。</p>
+        </section>
+        <section aria-labelledby="sharing-title">
+          <h2 id="sharing-title">掃地機器人如何共享閒置算力</h2>
+          <p>在目前的專案展示中，三台樹莓派各自模擬一台掃地機器人。裝置有空且負載允許時，可以接手影片姿勢辨識工作。開始清掃後，該裝置暫停接收新的影片姿勢辨識工作，由其他有餘裕的裝置承接。清掃結束後，裝置便可重新參與分析。</p>
+          <p>使用者可以在網頁上傳影片、查看處理進度與負責分析的裝置，並下載完成的影片。</p>
+        </section>
         <footer class="detail-footer"><a class="entry-link" href="https://github.com/chun-wei0413/crms-edge-home">在 GitHub 查看 CRMS Edge Home ↗</a></footer>
       </article>
     </main>

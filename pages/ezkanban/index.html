@@ -36,8 +36,17 @@
         </header>
         <section aria-labelledby="overview-title">
           <h2 id="overview-title">專案介紹</h2>
-          <p>團隊以即時協作看板為實作場景，研究軟體設計與開發方法如何在同一套系統中搭配使用。</p>
-          <p>專案採用領域驅動設計與整潔架構組織程式碼，以 CQRS 分開讀寫責任，並用事件溯源記錄狀態變更。團隊也以測試驅動開發引導實作。</p>
+          <p>ezKanban 是支援敏捷專案管理的多人即時協作看板。團隊可以在同一個看板上移動卡片、更新工作進度，並查看其他成員的變更。這個專案也讓實驗室能在實際的協作場景中研究軟體架構。</p>
+          <p>專案以領域驅動設計（DDD）與整潔架構組織看板、帳號和團隊等功能。系統以 CQRS 分開處理編輯與查詢，讓看板畫面可以讀取專為查詢建立的資料，並以事件溯源記錄狀態如何隨領域事件演進。團隊採用測試驅動開發（TDD）引導實作。</p>
+        </section>
+        <section aria-labelledby="editing-title">
+          <h2 id="editing-title">避免多人編輯互相覆蓋</h2>
+          <p>兩位成員可能從同一版本開啟卡片，再各自儲存修改。系統以樂觀鎖比對版本。若卡片已被另一位成員更新，系統會拒絕使用舊版本儲存，保留已提交的修改。</p>
+        </section>
+        <section aria-labelledby="events-title">
+          <h2 id="events-title">讓跨服務的事件可靠傳遞</h2>
+          <p>在採用 Transactional Outbox 的寫入流程中，系統把狀態變更與待發布的領域事件存入同一筆資料庫交易。若事件暫時無法送到 Kafka，發布程序仍可依據已儲存的事件記錄重試。</p>
+          <p>下游服務對需要去重的事件採用冪等處理（idempotent handling），避免同一事件重送時重複套用變更。例如，同一筆建立事件再次送達時，服務可略過已完成的建立操作。</p>
         </section>
         <figure class="project-demo">
           <a href="assets/ezkanban-demo.png"><img src="assets/ezkanban-demo.png" alt="ezKanban 示範介面" loading="lazy"></a>

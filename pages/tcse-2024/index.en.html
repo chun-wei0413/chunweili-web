@@ -31,13 +31,22 @@
         <header>
           <p class="overline">TCSE 2024 <strong class="project-type author-credit">First Author</strong></p>
           <h1>A Computation Resource Management System for Edge-Based Home Microservices</h1>
-            <p class="project-date"><time datetime="2024-03">Mar 2024</time> – <time datetime="2024-07">Jul 2024</time></p>
+          <p class="project-date"><time datetime="2024-03">Mar 2024</time> – <time datetime="2024-07">Jul 2024</time></p>
           <p class="detail-meta">20th Taiwan Conference on Software Engineering</p>
         </header>
         <section aria-labelledby="overview-title">
-        <h2 id="overview-title">Project Overview</h2>
-        <p>Can household IoT devices contribute computing power while they’re idle? CRMS Edge Home explores whether existing devices in a home can take on edge computing tasks alongside their usual roles.</p>
-      </section>
+          <h2 id="overview-title">Project Overview</h2>
+          <p>Sending home videos to the cloud raises privacy concerns, and buying a dedicated computer to analyze them locally adds hardware costs. CRMS Edge Home explores how several small devices can share video analysis work while keeping the footage and results in the home.</p>
+        </section>
+        <section aria-labelledby="prototype-title">
+          <h2 id="prototype-title">Local Pose Estimation on Three Raspberry Pis</h2>
+          <p>The TCSE 2024 prototype used one Raspberry Pi 5 and two Raspberry Pi 4 boards. The Pi 5 received incoming videos and distributed jobs, and all three devices could run pose estimation. The system stored the results locally and displayed the task list and each device’s workload on a dashboard.</p>
+        </section>
+        <section aria-labelledby="sharing-title">
+          <h2 id="sharing-title">How Robot Vacuums Share Spare Computing Capacity</h2>
+          <p>In the current demo, each Raspberry Pi simulates a robot vacuum. A device can take on video pose estimation when it is idle and has enough capacity. When it starts cleaning, it stops accepting new video pose estimation jobs, leaving them for other available devices. It can resume taking jobs when cleaning ends.</p>
+          <p>Users can upload a video, track its progress, see which device processed it, and download the result from the web interface.</p>
+        </section>
         <footer class="detail-footer"><a class="entry-link" href="https://github.com/chun-wei0413/crms-edge-home">View on GitHub: CRMS Edge Home ↗</a></footer>
       </article>
     </main>
