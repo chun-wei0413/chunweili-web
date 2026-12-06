@@ -1,3 +1,16 @@
 .wtm-logo { display: block; object-fit: contain; padding: 4px; border-radius: 5px; background: #fff; }
 .wtm-logo-card { width: clamp(78px, 18vw, 118px); height: auto; }
 .wtm-logo-detail { margin-bottom: 16px; max-width: 100%; }
+
+.wtm-architecture { margin: 0; }
+.wtm-architecture a {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  cursor: zoom-in;
+}
+.wtm-architecture a:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 3px; }
+.wtm-architecture img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.wtm-architecture figcaption { margin-top: 9px; color: #515e55; font-size: 13px; line-height: 1.7; }
+.wtm-architecture figcaption span { color: var(--green-dark); }

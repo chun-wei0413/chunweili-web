@@ -7,12 +7,12 @@
 .journal-image { margin: 28px 0 16px; }
 .journal-image img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
 .journal-image figcaption { margin-top: 8px; color: #606a63; font-size: 13px; }
-.journal-intro { max-width: 610px; padding: 95px 0 100px; }
+.journal-intro { padding: clamp(32px, 7vw, 95px) 0 80px; }
 .journal-intro h1 { font-size: 46px; }
-.journal-intro > p:not(.overline) { max-width: 530px; margin: 17px 0 35px; color: #667169; font-size: 13px; line-height: 2; }
+.journal-intro > p:not(.overline) { max-width: 70ch; margin: 17px 0 35px; color: #667169; font-size: 14px; line-height: 1.8; }
 .back-home { display: inline-block; margin-top: 24px; font-size: 11px; }
 @media (max-width: 640px) {
-  .journal-intro { padding: 75px 0 85px; }
+  .journal-intro { padding-bottom: 55px; }
   .journal-intro h1 { font-size: 38px; }
 }
 .journal-intro h1 { margin: 0; font-family: var(--serif); font-weight: 500; letter-spacing: .03em; }

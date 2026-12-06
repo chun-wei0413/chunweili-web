@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f7f7f2">
-    <title>WTM：迷因語意搜尋系統｜李俊威</title>
+    <title>WTM：梗圖語意搜尋系統｜李俊威</title>
     <link rel="icon" href="../../shared/assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../shared/site.css">
     <link rel="stylesheet" href="../../shared/detail.css">
@@ -31,15 +31,23 @@
         <header>
           <p class="overline">個人專案 · AI 應用</p>
           <img class="wtm-logo wtm-logo-detail" src="./assets/wtm-logo.svg" alt="" width="177" height="54">
-          <h1>WTM：迷因語意搜尋系統</h1>
-            <p class="project-date"><time datetime="2026-10">Oct 2026</time> – Present</p>
+          <h1>WTM：梗圖語意搜尋系統</h1>
+          <p class="project-date"><time datetime="2026-10">2026 年 10 月</time>至今</p>
           <p class="detail-meta">Java · Spring Boot · React · PostgreSQL</p>
         </header>
         <section aria-labelledby="overview-title">
-        <h2 id="overview-title">專案介紹</h2>
-        <p>WTM 讓使用者用人名或一段情境描述搜尋迷因。系統結合 pgvector 向量搜尋與 BM25 關鍵字搜尋，再用 RAG 推薦一張適合的迷因並說明原因。</p>
-        <p>在 237 筆評估查詢中，92% 的查詢能在前 10 筆結果找到正確的迷因。</p>
-      </section>
+          <h2 id="overview-title">專案介紹</h2>
+          <p>WTM（Where’s That Meme?）是一個用自然語言搜尋的個人梗圖圖庫。聊天時只記得梗圖適用的情境、畫面或角色，也能用自己的話找出對應的圖。WTM 同時使用 BGE‑M3 語意檢索與 BM25 關鍵字檢索，再以 Convex Fusion 合併兩路結果。圖庫端會為新圖批次產生笑點、圖中文字與使用情境等標註，經獨立查證、修訂和整份驗收後才建立索引。</p>
+        </section>
+        <section aria-labelledby="architecture-title">
+          <h2 id="architecture-title">搜尋與建索引</h2>
+          <figure class="wtm-architecture">
+            <a href="./assets/wtm-architecture.zh-TW.png">
+              <img src="./assets/wtm-architecture.zh-TW.png" alt="WTM 梗圖搜尋與建索引流程" width="3066" height="2226" loading="lazy">
+            </a>
+            <figcaption>搜尋同時比對意思和關鍵字，建索引則把驗收後的梗圖標註寫入同一份搜尋索引。 <span>點圖可看原圖。</span></figcaption>
+          </figure>
+        </section>
         <footer class="detail-footer"><a class="entry-link" href="https://github.com/chun-wei0413/WTM">在 GitHub 查看 WTM ↗</a></footer>
       </article>
     </main>

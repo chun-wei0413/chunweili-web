@@ -1,8 +1,8 @@
-.detail-article { max-width: 720px; padding: clamp(36px, 7vw, 85px) 0; }
+.detail-article { padding: clamp(28px, 5vw, 72px) 0; }
 .detail-article header { margin: 35px 0 28px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .detail-article h1 { margin-bottom: 12px; font-size: clamp(26px, 4vw, 39px); line-height: 1.4; }
 .detail-article h2 { margin: 24px 0 12px; font-size: 19px; }
-.detail-article p { color: #515e55; font-size: 15px; line-height: 1.9; }
+.detail-article p { max-inline-size: 78ch; color: #515e55; font-size: clamp(15px, 1vw, 17px); line-height: 1.9; }
 .detail-article .overline, .detail-article .detail-meta { font-size: 13px; }
 .detail-article .detail-meta { margin-bottom: 0; }
 .detail-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); }

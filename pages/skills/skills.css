@@ -60,7 +60,7 @@
 .certifications { margin-top: 16px; padding: 12px 14px; border: 1px solid #587766; border-radius: 8px; background: #edf3ee; }
 .certifications h3 { margin: 0 0 10px; font-size: 13px; }
 .certifications ul { margin: 0; padding-left: 18px; color: #515e55; font-size: 12px; line-height: 1.8; }
-@media (max-width: 620px) {
+@media (max-width: 850px) {
   .skills-tree { --twig: 17px; }
   .skill-root { margin-inline: 0 auto; text-align: left; }
   .skill-limb::before, .skill-limb:not(.core-limb)::after { left: 10px; }

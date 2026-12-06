@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f7f7f2">
-    <title>WTM: Semantic Meme Search | Chun-Wei Li</title>
+    <title>WTM: Semantic Meme Search | Frank Li</title>
     <link rel="icon" href="../../shared/assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../shared/site.css">
     <link rel="stylesheet" href="../../shared/detail.css">
@@ -32,14 +32,22 @@
           <p class="overline">Personal Projects · Applied AI</p>
           <img class="wtm-logo wtm-logo-detail" src="./assets/wtm-logo.svg" alt="" width="177" height="54">
           <h1>WTM: Semantic Meme Search</h1>
-            <p class="project-date"><time datetime="2026-10">Oct 2026</time> – Present</p>
+          <p class="project-date"><time datetime="2026-10">Oct 2026</time> – Present</p>
           <p class="detail-meta">Java · Spring Boot · React · PostgreSQL</p>
         </header>
         <section aria-labelledby="overview-title">
-        <h2 id="overview-title">Project Overview</h2>
-        <p>WTM lets users find memes by entering a name or describing a situation. It combines pgvector vector search with BM25 keyword search, then uses RAG to recommend a meme and explain the match.</p>
-        <p>Across 237 evaluation queries, the correct meme appeared in the top 10 results for 92% of queries.</p>
-      </section>
+          <h2 id="overview-title">Project Overview</h2>
+          <p>WTM (Where’s That Meme?) is a personal meme library you can search in natural language. Describe a situation, a scene, or a character and WTM finds matching memes. It runs BGE‑M3 semantic retrieval alongside BM25 keyword retrieval and combines the two rankings using Convex Fusion. New memes receive annotations covering their humor, image text, and use cases. The workflow independently verifies and revises the annotations, then indexes them once the batch passes a final review.</p>
+        </section>
+        <section aria-labelledby="architecture-title">
+          <h2 id="architecture-title">Search and indexing</h2>
+          <figure class="wtm-architecture">
+            <a href="./assets/wtm-architecture.en.png">
+              <img src="./assets/wtm-architecture.en.png" alt="WTM meme search and indexing workflow" width="3066" height="2226" loading="lazy">
+            </a>
+            <figcaption>Search matches both meaning and keywords. The indexing workflow adds verified meme annotations to that same search index. <span>Select the image to view it at full size.</span></figcaption>
+          </figure>
+        </section>
         <footer class="detail-footer"><a class="entry-link" href="https://github.com/chun-wei0413/WTM">View on GitHub: WTM ↗</a></footer>
       </article>
     </main>
