@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="../../journal.css">
   <link rel="alternate" hreflang="zh-Hant" href="./index.html">
   <link rel="alternate" hreflang="en" href="./index.en.html">
+  <link rel="stylesheet" href="../../../../shared/image-preview.css">
+  <script src="../../../../shared/image-preview.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -39,8 +41,8 @@
         <p>Go supports reuse through struct embedding. It can look like inheritance, but the embedded field is still part of a composite type. It does not create Java’s subclass relationship. GoF also writes: <q lang="en">Ideally, you shouldn't have to create new components to achieve reuse. You should be able to get all the functionality you need just by assembling existing components through object composition. But this is rarely the case, because the set of available components is never quite rich enough in practice. Reuse by inheritance makes it easier to make new components that can be composed with old ones. Inheritance and object composition thus work together.</q> My reading is that inheritance and composition each have a place, and they can work together.</p>
         <p>I like Go because it feels simple and direct to write; Java can feel more formal and indirect. When reading code, though, I sometimes miss the way Java’s class hierarchies let me quickly see how different roles relate. Thinking in terms of objects may help people understand a system, though I’m not sure whether that explains why object-oriented programming became mainstream. Design patterns can help with recurring problems, but some add a layer of indirection that feels at odds with Go’s style. I’m curious why Go’s designers chose a path different from traditional object-oriented design. The trade-offs behind those choices are what make language design so interesting to me.</p>
         <figure class="journal-image">
-          <a href="./assets/go-java-comparison.png"><img src="./assets/go-java-comparison.png" alt="Go struct embedding on the left and Java extends on the right. Both examples let BackendDeveloper call the Developer code review method." loading="lazy"></a>
-          <figcaption>Go struct embedding (left) and Java class inheritance (right). Select the image to open it at full size.</figcaption>
+          <a href="./assets/go-java-comparison.png" data-image-preview><img src="./assets/go-java-comparison.png" alt="Go struct embedding on the left and Java extends on the right. Both examples let BackendDeveloper call the Developer code review method." loading="lazy"></a>
+          <figcaption>Go struct embedding (left) and Java class inheritance (right). Select the image to enlarge it.</figcaption>
         </figure>
       </div>
       <footer class="detail-footer" aria-labelledby="references-title">
