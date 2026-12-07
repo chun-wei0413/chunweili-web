@@ -9,6 +9,20 @@
 .wtm-title h1 { min-width: 0; margin: 0; }
 .wtm-logo-detail { flex: none; width: clamp(80px, 16vw, 156px); height: auto; }
 .detail-article .wtm-source { margin: 12px 0 0; }
+.wtm-sections { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 14px; }
+.wtm-sections a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--green-dark);
+  background: var(--white);
+  font-size: 0.875rem;
+}
+.wtm-sections a:hover { text-decoration: underline; }
+.wtm-sections a:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 2px; }
 
 .wtm-architecture { width: min(100%, 60rem); margin: 0; }
 .wtm-architecture a { border: 1px solid var(--line); background: #fff; }

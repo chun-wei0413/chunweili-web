@@ -1,0 +1,15 @@
+<a class="skip-link" href="#main">$skip</a>
+<aside class="sidebar">
+  <a class="site-brand" href="$home_href" aria-label="$brand_label">
+    <span class="brand-mark" aria-hidden="true">&gt;_</span>
+    <span><strong>Frank Li</strong><small>$site_name</small></span>
+  </a>
+  <nav class="side-nav" aria-label="$navigation">
+    <a class="nav-link${home_active}" href="$home_href"${home_current}><span class="nav-icon" aria-hidden="true">⌂</span>$home</a>
+    <a class="nav-link${journal_active}" href="$journal_href"${journal_current}><span class="nav-icon" aria-hidden="true">▤</span>$journal</a>
+  </nav>
+  <nav class="language-nav" aria-label="$language">
+    <a href="./index.html" lang="zh-Hant" hreflang="zh-Hant"${chinese_current}>中文</a>
+    <a href="./index.en.html" lang="en" hreflang="en"${english_current}>English</a>
+  </nav>
+${sidebar_bottom}</aside>

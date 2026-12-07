@@ -1,23 +1,29 @@
 <!doctype html>
 <html lang="zh-Hant">
   <head>
+    <!-- layout:head -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f7f7f2">
-    <title>WTM：梗圖語意搜尋系統｜李俊威</title>
     <link rel="icon" href="../../shared/assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../shared/site.css">
-    <link rel="stylesheet" href="../../shared/detail.css">
-    <link rel="stylesheet" href="./wtm.css">
     <link rel="alternate" hreflang="zh-Hant" href="./index.html">
     <link rel="alternate" hreflang="en" href="./index.en.html">
+    <!-- /layout:head -->
+    <title>WTM：梗圖語意搜尋系統｜李俊威</title>
+    <link rel="stylesheet" href="../../shared/detail.css">
+    <link rel="stylesheet" href="./wtm.css">
     <link rel="stylesheet" href="../../shared/image-preview.css">
     <script src="../../shared/image-preview.js" defer></script>
   </head>
   <body>
+    <!-- layout:sidebar -->
     <a class="skip-link" href="#main">跳至主要內容</a>
     <aside class="sidebar">
-      <a class="site-brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span><strong>Frank Li</strong><small>個人網站</small></span></a>
+      <a class="site-brand" href="../../index.html" aria-label="Frank Li 的個人網站首頁">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span><strong>Frank Li</strong><small>個人網站</small></span>
+      </a>
       <nav class="side-nav" aria-label="主要導覽">
         <a class="nav-link active" href="../../index.html"><span class="nav-icon" aria-hidden="true">⌂</span>主頁</a>
         <a class="nav-link" href="../journal/index.html"><span class="nav-icon" aria-hidden="true">▤</span>研究日誌</a>
@@ -27,6 +33,7 @@
         <a href="./index.en.html" lang="en" hreflang="en">English</a>
       </nav>
     </aside>
+    <!-- /layout:sidebar -->
     <main id="main" class="page-content">
       <article class="detail-article">
         <a class="entry-link" href="../../index.html#projects">← 返回個人專案</a>
@@ -39,6 +46,11 @@
           <p class="project-date"><time datetime="2026-10">2026 年 10 月</time>至今</p>
           <p class="detail-meta">Java · Spring Boot · React · PostgreSQL</p>
           <p class="wtm-source"><a class="entry-link" href="https://github.com/chun-wei0413/WTM">在 GitHub 查看 WTM ↗</a></p>
+          <nav class="wtm-sections" aria-label="頁面導覽">
+            <a href="#example-title">搜尋示例</a>
+            <a href="#architecture-title">搜尋與建索引</a>
+            <a href="#benchmarks-title">搜尋實測</a>
+          </nav>
         </header>
         <section aria-labelledby="overview-title">
           <h2 id="overview-title">專案介紹</h2>
@@ -52,7 +64,7 @@
               <p>這張圖可以嘲諷別人的意見，圖中有狗還有垃圾桶</p>
             </div>
             <a href="./assets/image.png" data-image-preview>
-              <img src="./assets/image.png" alt="WTM 搜尋結果截圖，第一名是狗狗把寫著「你的意見」的紙丟進垃圾桶的梗圖。" width="927" height="1206" loading="lazy">
+              <img src="./assets/wtm-search-preview.webp" alt="WTM 搜尋結果截圖，第一名是狗狗把寫著「你的意見」的紙丟進垃圾桶的梗圖。" width="927" height="1206" loading="lazy">
             </a>
             <figcaption>WTM 把我要找的梗圖排在第一名。點圖可放大預覽。</figcaption>
           </figure>
@@ -62,7 +74,7 @@
           <p>我設計的搜尋流程使用 BGE‑M3 做語意檢索、用 BM25 做關鍵字檢索，再透過 Convex Fusion 將兩路分數各自正規化、加權相加，依合併後的分數排序。我也設計了批次標註流程，逐張查證、修訂和驗收新圖的完整標註，包括笑點、圖中文字與使用情境。通過驗收的項目可核准並寫入搜尋索引，有疑點的項目留待覆核。</p>
           <figure class="wtm-architecture">
             <a href="./assets/wtm-architecture.zh-TW.png" data-image-preview>
-              <img src="./assets/wtm-architecture.zh-TW.png" alt="WTM 梗圖搜尋與建索引流程" width="3066" height="2226" loading="lazy">
+              <img src="./assets/wtm-architecture-preview.zh-TW.webp" alt="WTM 梗圖搜尋與建索引流程" width="1533" height="1113" loading="lazy">
             </a>
             <figcaption>搜尋同時比對意思和關鍵字，建索引則把驗收後的梗圖標註寫入同一份搜尋索引。 <span>點圖可放大預覽。</span></figcaption>
           </figure>
@@ -84,9 +96,9 @@
                 <p>237 道作者編寫的查詢</p>
               </figcaption>
               <ul class="wtm-benchmark-bars">
-                <li><span>第 1 名</span><strong>70.0%</strong><meter aria-hidden="true" max="100" value="70">70.0%</meter></li>
-                <li><span>前 3 名</span><strong>84.0%</strong><meter aria-hidden="true" max="100" value="84">84.0%</meter></li>
-                <li><span>前 10 名</span><strong>91.6%</strong><meter aria-hidden="true" max="100" value="91.6">91.6%</meter></li>
+                <li><span>第 1 名</span><strong>70.0%</strong><meter data-metric="hit-top-1" aria-hidden="true" max="100" value="70">70.0%</meter></li>
+                <li><span>前 3 名</span><strong>84.0%</strong><meter data-metric="hit-top-3" aria-hidden="true" max="100" value="84">84.0%</meter></li>
+                <li><span>前 10 名</span><strong>91.6%</strong><meter data-metric="hit-top-10" aria-hidden="true" max="100" value="91.6">91.6%</meter></li>
               </ul>
               <p>每題以預先列出的目標梗圖計分。同一個梗若有標答未收錄的版本，仍可能被算成未命中。</p>
               <a class="entry-link" href="https://github.com/chun-wei0413/WTM/blob/main/docs/EVALUATION.zh-TW.md">查看評測方法與歷史基準 ↗</a>
@@ -97,8 +109,8 @@
                 <p>從按下搜尋到第一張圖出現在畫面上，包含後端搜尋、圖片載入和瀏覽器顯示。</p>
               </figcaption>
               <ul class="wtm-benchmark-bars">
-                <li><span>約一半的查詢在這個時間內看到首圖</span><strong>0.26 秒</strong><meter aria-hidden="true" max="600" value="256">256 ms</meter></li>
-                <li><span>約 95% 的查詢在這個時間內看到首圖</span><strong>0.53 秒</strong><meter aria-hidden="true" max="600" value="527">527 ms</meter></li>
+                <li><span>約一半的查詢在這個時間內看到首圖</span><strong>0.26 秒</strong><meter data-metric="first-image-p50" aria-hidden="true" max="600" value="256">256 ms</meter></li>
+                <li><span>約 95% 的查詢在這個時間內看到首圖</span><strong>0.53 秒</strong><meter data-metric="first-image-p95" aria-hidden="true" max="600" value="527">527 ms</meter></li>
               </ul>
               <p>在暖機後的 RTX 4060 單機上，用 Chrome 關閉快取，依序測了 30 次搜尋。</p>
               <details class="wtm-workflow">

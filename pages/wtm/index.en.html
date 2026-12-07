@@ -1,23 +1,29 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- layout:head -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f7f7f2">
-    <title>WTM: Semantic Meme Search | Frank Li</title>
     <link rel="icon" href="../../shared/assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../shared/site.css">
-    <link rel="stylesheet" href="../../shared/detail.css">
-    <link rel="stylesheet" href="./wtm.css">
     <link rel="alternate" hreflang="zh-Hant" href="./index.html">
     <link rel="alternate" hreflang="en" href="./index.en.html">
+    <!-- /layout:head -->
+    <title>WTM: Semantic Meme Search | Frank Li</title>
+    <link rel="stylesheet" href="../../shared/detail.css">
+    <link rel="stylesheet" href="./wtm.css">
     <link rel="stylesheet" href="../../shared/image-preview.css">
     <script src="../../shared/image-preview.js" defer></script>
   </head>
   <body>
+    <!-- layout:sidebar -->
     <a class="skip-link" href="#main">Skip to main content</a>
     <aside class="sidebar">
-      <a class="site-brand" href="../../index.en.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span><strong>Frank Li</strong><small>Personal Website</small></span></a>
+      <a class="site-brand" href="../../index.en.html" aria-label="Frank Li homepage">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span><strong>Frank Li</strong><small>Personal Website</small></span>
+      </a>
       <nav class="side-nav" aria-label="Main navigation">
         <a class="nav-link active" href="../../index.en.html"><span class="nav-icon" aria-hidden="true">⌂</span>Home</a>
         <a class="nav-link" href="../journal/index.en.html"><span class="nav-icon" aria-hidden="true">▤</span>Research Journal</a>
@@ -27,6 +33,7 @@
         <a href="./index.en.html" lang="en" hreflang="en" aria-current="page">English</a>
       </nav>
     </aside>
+    <!-- /layout:sidebar -->
     <main id="main" class="page-content">
       <article class="detail-article">
         <a class="entry-link" href="../../index.en.html#projects">← Back to personal projects</a>
@@ -39,6 +46,11 @@
           <p class="project-date"><time datetime="2026-10">Oct 2026</time> – Present</p>
           <p class="detail-meta">Java · Spring Boot · React · PostgreSQL</p>
           <p class="wtm-source"><a class="entry-link" href="https://github.com/chun-wei0413/WTM">View on GitHub: WTM ↗</a></p>
+          <nav class="wtm-sections" aria-label="On this page">
+            <a href="#example-title">Search example</a>
+            <a href="#architecture-title">Search and indexing</a>
+            <a href="#benchmarks-title">Search benchmarks</a>
+          </nav>
         </header>
         <section aria-labelledby="overview-title">
           <h2 id="overview-title">Project Overview</h2>
@@ -52,7 +64,7 @@
               <p>A meme for mocking someone’s opinion, with a dog and a trash can in the image</p>
             </div>
             <a href="./assets/image.png" data-image-preview>
-              <img src="./assets/image.png" alt="WTM search results for the original Chinese query. The first result shows a dog throwing a note that says “your opinion” into a trash can." width="927" height="1206" loading="lazy">
+              <img src="./assets/wtm-search-preview.webp" alt="WTM search results for the original Chinese query. The first result shows a dog throwing a note that says “your opinion” into a trash can." width="927" height="1206" loading="lazy">
             </a>
             <figcaption>WTM ranked the meme I was looking for first. Select the screenshot to enlarge it.</figcaption>
           </figure>
@@ -62,7 +74,7 @@
           <p>I designed the search pipeline to run BGE‑M3 semantic retrieval alongside BM25 keyword retrieval. Convex Fusion normalizes the scores from each method, adds them with weights, and ranks the results by their combined scores. I also designed a batch workflow that independently verifies, revises, and reviews each meme’s complete annotation, including its humor, image text, and use cases. Items that pass can be approved and indexed. Items with unresolved issues are held for review.</p>
           <figure class="wtm-architecture">
             <a href="./assets/wtm-architecture.en.png" data-image-preview>
-              <img src="./assets/wtm-architecture.en.png" alt="WTM meme search and indexing workflow" width="3066" height="2226" loading="lazy">
+              <img src="./assets/wtm-architecture-preview.en.webp" alt="WTM meme search and indexing workflow" width="1533" height="1113" loading="lazy">
             </a>
             <figcaption>Search matches both meaning and keywords. The indexing workflow adds verified meme annotations to that same search index. <span>Select the image to enlarge it.</span></figcaption>
           </figure>
@@ -84,9 +96,9 @@
                 <p>237 author-written queries</p>
               </figcaption>
               <ul class="wtm-benchmark-bars">
-                <li><span>First result</span><strong>70.0%</strong><meter aria-hidden="true" max="100" value="70">70.0%</meter></li>
-                <li><span>Top 3 results</span><strong>84.0%</strong><meter aria-hidden="true" max="100" value="84">84.0%</meter></li>
-                <li><span>Top 10 results</span><strong>91.6%</strong><meter aria-hidden="true" max="100" value="91.6">91.6%</meter></li>
+                <li><span>First result</span><strong>70.0%</strong><meter data-metric="hit-top-1" aria-hidden="true" max="100" value="70">70.0%</meter></li>
+                <li><span>Top 3 results</span><strong>84.0%</strong><meter data-metric="hit-top-3" aria-hidden="true" max="100" value="84">84.0%</meter></li>
+                <li><span>Top 10 results</span><strong>91.6%</strong><meter data-metric="hit-top-10" aria-hidden="true" max="100" value="91.6">91.6%</meter></li>
               </ul>
               <p>Each query was scored against a predefined set of target memes. A different version of the same meme could still count as a miss if it was missing from that set.</p>
               <a class="entry-link" href="https://github.com/chun-wei0413/WTM/blob/main/docs/EVALUATION.zh-TW.md">Read the method and historical baseline (Chinese) ↗</a>
@@ -97,8 +109,8 @@
                 <p>Timing starts when you submit a search and ends when the first image appears. It includes the search itself, image loading, and browser rendering.</p>
               </figcaption>
               <ul class="wtm-benchmark-bars">
-                <li><span>First image visible for about half of searches</span><strong>0.26 s</strong><meter aria-hidden="true" max="600" value="256">256 ms</meter></li>
-                <li><span>First image visible for about 95% of searches</span><strong>0.53 s</strong><meter aria-hidden="true" max="600" value="527">527 ms</meter></li>
+                <li><span>First image visible for about half of searches</span><strong>0.26 s</strong><meter data-metric="first-image-p50" aria-hidden="true" max="600" value="256">256 ms</meter></li>
+                <li><span>First image visible for about 95% of searches</span><strong>0.53 s</strong><meter data-metric="first-image-p95" aria-hidden="true" max="600" value="527">527 ms</meter></li>
               </ul>
               <p>30 sequential searches in Chrome with its cache disabled, on a warmed-up RTX 4060 PC.</p>
               <details class="wtm-workflow">
