@@ -38,21 +38,88 @@
           </div>
           <p class="project-date"><time datetime="2026-10">Oct 2026</time> – Present</p>
           <p class="detail-meta">Java · Spring Boot · React · PostgreSQL</p>
+          <p class="wtm-source"><a class="entry-link" href="https://github.com/chun-wei0413/WTM">View on GitHub: WTM ↗</a></p>
         </header>
         <section aria-labelledby="overview-title">
           <h2 id="overview-title">Project Overview</h2>
-          <p>WTM (Where’s That Meme?) is a personal meme library you can search in natural language. Describe a situation, a scene, or a character and WTM finds matching memes. It runs BGE‑M3 semantic retrieval alongside BM25 keyword retrieval and combines the two rankings using Convex Fusion. New memes receive annotations covering their humor, image text, and use cases. The workflow independently verifies and revises the annotations, then indexes them once the batch passes a final review.</p>
+          <p>WTM (Where’s That Meme?) is a personal meme library you can search in natural language. Describe a situation, a scene, or a character and WTM finds matching memes.</p>
+        </section>
+        <section aria-labelledby="example-title">
+          <h2 id="example-title">Search example</h2>
+          <figure class="wtm-search-example">
+            <div class="wtm-search-query">
+              <span>Search query (translated)</span>
+              <p>A meme for mocking someone’s opinion, with a dog and a trash can in the image</p>
+            </div>
+            <a href="./assets/image.png" data-image-preview>
+              <img src="./assets/image.png" alt="WTM search results for the original Chinese query. The first result shows a dog throwing a note that says “your opinion” into a trash can." width="927" height="1206" loading="lazy">
+            </a>
+            <figcaption>WTM ranked the meme I was looking for first. Select the screenshot to enlarge it.</figcaption>
+          </figure>
         </section>
         <section aria-labelledby="architecture-title">
           <h2 id="architecture-title">Search and indexing</h2>
+          <p>I designed the search pipeline to run BGE‑M3 semantic retrieval alongside BM25 keyword retrieval. Convex Fusion normalizes the scores from each method, adds them with weights, and ranks the results by their combined scores. I also designed a batch workflow that independently verifies, revises, and reviews each meme’s complete annotation, including its humor, image text, and use cases. Items that pass can be approved and indexed. Items with unresolved issues are held for review.</p>
           <figure class="wtm-architecture">
             <a href="./assets/wtm-architecture.en.png" data-image-preview>
               <img src="./assets/wtm-architecture.en.png" alt="WTM meme search and indexing workflow" width="3066" height="2226" loading="lazy">
             </a>
             <figcaption>Search matches both meaning and keywords. The indexing workflow adds verified meme annotations to that same search index. <span>Select the image to enlarge it.</span></figcaption>
           </figure>
+          <details class="wtm-workflow">
+            <summary>Read the workflow in text</summary>
+            <ol>
+              <li>Search with a description. WTM scales the semantic and keyword scores separately to 0–1, adds them with weights, and ranks the results by the combined score.</li>
+              <li>Prepare new memes for search. The batch workflow drafts annotations, verifies them independently, and reviews each meme’s complete annotation after revision. Only items that pass review and are approved enter the index.</li>
+            </ol>
+          </details>
         </section>
-        <footer class="detail-footer"><a class="entry-link" href="https://github.com/chun-wei0413/WTM">View on GitHub: WTM ↗</a></footer>
+        <section class="wtm-benchmarks" aria-labelledby="benchmarks-title">
+          <h2 id="benchmarks-title">Search benchmarks</h2>
+          <p>I tested a local library of 1,950 searchable memes to see how often the target made it into the top results and how quickly the first image appeared after submitting a search.</p>
+          <div class="wtm-benchmark-grid">
+            <figure class="wtm-benchmark">
+              <figcaption>
+                <h3>Target meme hit rate</h3>
+                <p>237 author-written queries</p>
+              </figcaption>
+              <ul class="wtm-benchmark-bars">
+                <li><span>First result</span><strong>70.0%</strong><meter aria-hidden="true" max="100" value="70">70.0%</meter></li>
+                <li><span>Top 3 results</span><strong>84.0%</strong><meter aria-hidden="true" max="100" value="84">84.0%</meter></li>
+                <li><span>Top 10 results</span><strong>91.6%</strong><meter aria-hidden="true" max="100" value="91.6">91.6%</meter></li>
+              </ul>
+              <p>Each query was scored against a predefined set of target memes. A different version of the same meme could still count as a miss if it was missing from that set.</p>
+              <a class="entry-link" href="https://github.com/chun-wei0413/WTM/blob/main/docs/EVALUATION.zh-TW.md">Read the method and historical baseline (Chinese) ↗</a>
+            </figure>
+            <figure class="wtm-benchmark">
+              <figcaption>
+                <h3>How soon does the first image appear?</h3>
+                <p>Timing starts when you submit a search and ends when the first image appears. It includes the search itself, image loading, and browser rendering.</p>
+              </figcaption>
+              <ul class="wtm-benchmark-bars">
+                <li><span>First image visible for about half of searches</span><strong>0.26 s</strong><meter aria-hidden="true" max="600" value="256">256 ms</meter></li>
+                <li><span>First image visible for about 95% of searches</span><strong>0.53 s</strong><meter aria-hidden="true" max="600" value="527">527 ms</meter></li>
+              </ul>
+              <p>30 sequential searches in Chrome with its cache disabled, on a warmed-up RTX 4060 PC.</p>
+              <details class="wtm-workflow">
+                <summary>View search API response times</summary>
+                <p>In a separate run of 245 sequential searches, the full result data arrived in 108 ms at the median and 179 ms at p95. The browser loads images after it receives the search results.</p>
+              </details>
+            </figure>
+          </div>
+          <figure class="wtm-benchmark wtm-load-chart">
+            <figcaption>
+              <h3>Multi-user search load test</h3>
+              <p>The load test ran on one RTX 4060 PC with 1,948 memes. Each run kept a fixed number of simulated users active. After receiving search results, each user waited 1–3 seconds before searching again.</p>
+            </figcaption>
+            <a class="wtm-benchmark-image" href="./assets/wtm-concurrent-search.en.png" data-image-preview>
+              <img src="./assets/wtm-concurrent-search.en.png" width="1323" height="891" loading="lazy" alt="Search API p95 by active simulated users. 25 users: 123 ms. 50: 115 ms. 100: 130 ms. 150: 237 ms. 250: 1.51 seconds.">
+            </a>
+            <p>With 100 simulated users active at once, about 95% of search requests received an API response within 0.13 seconds. At 250 active users, that rose to 1.51 seconds.</p>
+            <p>To test whether WTM could keep responding reliably under sustained load, I used a script to send about 40 search requests per second for 10 minutes. All 24,001 requests received a successful API response.</p>
+            <a class="entry-link" href="https://github.com/chun-wei0413/WTM/blob/main/docs/LOAD-TEST-DATA.zh-TW.md">Read the load test results (Chinese) ↗</a>
+          </figure>
+        </section>
       </article>
     </main>
   </body>

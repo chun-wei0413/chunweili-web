@@ -1,5 +1,3 @@
 .project-demo { width: min(100%, 60rem); margin: 26px 0 0; }
-.project-demo a { display: block; border-radius: 8px; cursor: zoom-in; }
-.project-demo a:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 3px; }
-.project-demo img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.project-demo img { border: 1px solid var(--line); }
 .project-demo figcaption { margin-top: 8px; color: #515e55; font-size: 13px; }

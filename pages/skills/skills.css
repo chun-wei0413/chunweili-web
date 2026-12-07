@@ -53,10 +53,6 @@
 .skill-leaves li::before, .architecture-leaves li::before { position: absolute; top: 15px; left: -13px; width: 13px; border-top: 1px solid var(--branch-line); content: ""; }
 .skill-leaves li { display: flex; min-height: 34px; align-items: center; gap: 8px; }
 .skill-leaves img { flex: 0 0 24px; object-fit: contain; }
-.architecture-leaves strong, .architecture-leaves span { display: block; }
-.architecture-leaves span { margin-top: 4px; color: #515e55; line-height: 1.6; }
-.skill-evidence { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0 12px 12px 26px; color: var(--green-dark); font-size: 12px; }
-.skill-evidence a { text-decoration: underline; text-underline-offset: 3px; }
 .certifications { margin-top: 16px; padding: 12px 14px; border: 1px solid #587766; border-radius: 8px; background: #edf3ee; }
 .certifications h3 { margin: 0 0 10px; font-size: 13px; }
 .certifications ul { margin: 0; padding-left: 18px; color: #515e55; font-size: 12px; line-height: 1.8; }

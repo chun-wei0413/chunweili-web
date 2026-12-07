@@ -1,3 +1,21 @@
+a[data-image-preview] {
+  display: block;
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+
+a[data-image-preview]:focus-visible {
+  outline: 2px solid var(--green-dark);
+  outline-offset: 3px;
+}
+
+a[data-image-preview] img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
 .image-preview {
   position: fixed;
   inset: 0;
@@ -29,7 +47,13 @@ html:has(.image-preview[open]) {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 0.5rem;
+}
+
+.image-preview__zoom {
+  display: flex;
+  gap: 0.25rem;
 }
 
 .image-preview__toolbar :is(button, a) {
@@ -51,24 +75,58 @@ html:has(.image-preview[open]) {
   background: #414141;
 }
 
-.image-preview__toolbar :is(button, a):focus-visible {
+.image-preview__zoom button {
+  justify-content: center;
+  min-width: 44px;
+}
+
+.image-preview__zoom button[aria-disabled="true"] {
+  background: #292929;
+  color: #aaa;
+  cursor: default;
+}
+
+.image-preview :is(button, a, .image-preview__stage):focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
 
 .image-preview__stage {
   display: flex;
-  align-items: center;
-  justify-content: center;
   min-width: 0;
   min-height: 0;
+  overflow: hidden;
 }
 
 .image-preview__stage img {
   display: block;
+  flex: none;
   width: auto;
   height: auto;
   max-width: 100%;
   max-height: 100%;
+  margin: auto;
   object-fit: contain;
+  user-select: none;
+}
+
+.image-preview__stage[data-zoomed] {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.image-preview__stage[data-zoomed] img {
+  max-width: none;
+  max-height: none;
+  cursor: grab;
+}
+
+.image-preview__stage[data-dragging] img { cursor: grabbing; }
+
+@media (max-width: 480px) {
+  .image-preview__zoom {
+    order: 1;
+    width: 100%;
+    justify-content: center;
+  }
 }
