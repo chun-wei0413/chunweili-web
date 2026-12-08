@@ -5,6 +5,7 @@
 .journal-article .article-body p { margin-bottom: 22px; }
 .article-body code { font-size: .9em; }
 .journal-image { margin: 28px 0 16px; }
+.journal-image--compact { max-inline-size: 360px; }
 .journal-image img { border: 1px solid var(--line); }
 .journal-image figcaption { margin-top: 8px; color: #606a63; font-size: 13px; }
 .journal-intro { padding: clamp(32px, 7vw, 95px) 0 80px; }

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- layout:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <link rel="icon" href="../../../../shared/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../shared/site.css">
+  <link rel="alternate" hreflang="zh-Hant" href="./index.html">
+  <link rel="alternate" hreflang="en" href="./index.en.html">
+  <script src="../../../../shared/language-navigation.js" defer></script>
+  <!-- /layout:head -->
+  <title>How CoVe Checks a Meme Annotation | Frank Li</title>
+  <link rel="stylesheet" href="../../../../shared/detail.css">
+  <link rel="stylesheet" href="../../journal.css">
+  <link rel="stylesheet" href="../../../../shared/image-preview.css">
+  <script src="../../../../shared/image-preview.js" defer></script>
+</head>
+<body>
+  <!-- layout:sidebar -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <aside class="sidebar">
+    <a class="site-brand" href="../../../../index.en.html" aria-label="Frank Li homepage">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span><strong>Frank Li</strong><small>Personal Website</small></span>
+    </a>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a class="nav-link" href="../../../../index.en.html"><span class="nav-icon" aria-hidden="true">⌂</span>Home</a>
+      <a class="nav-link active" href="../../index.en.html"><span class="nav-icon" aria-hidden="true">▤</span>Research Journal</a>
+    </nav>
+    <nav class="language-nav" aria-label="Language">
+      <a href="./index.html" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+      <a href="./index.en.html" lang="en" hreflang="en" aria-current="page">English</a>
+    </nav>
+  </aside>
+  <!-- /layout:sidebar -->
+  <main id="main" class="page-content">
+    <article class="detail-article journal-article">
+      <a class="entry-link" href="../../index.en.html">← Back to the research journal</a>
+      <header>
+        <p class="overline">Research Journal · Applied AI</p>
+        <h1>How CoVe Checks a Meme Annotation</h1>
+        <p class="detail-meta">Frank Li · <time datetime="2026-12-08">December 8, 2026</time></p>
+      </header>
+      <div class="article-body">
+        <p>To reduce hallucinations in AI-generated meme annotations, WTM applies <strong>Chain-of-Verification (CoVe)</strong> before indexing. The model independently checks the claims in its draft, then uses what it finds to revise the annotation. <a href="#ref-cove">[1]</a> If an annotation reports text that does not appear in the image, the meme can turn up in irrelevant searches. A meme with a dog and a trash can and an imagined first draft illustrate the four steps.</p>
+        <figure class="journal-image journal-image--compact">
+          <a href="./assets/image.jpg" data-image-preview><img src="./assets/image.jpg" alt="A dog clasps its hands beside a trash can containing a note that represents someone’s opinion. A polite thank-you appears above the scene." width="640" height="480" loading="lazy"></a>
+          <figcaption>The same meme also appears in the <a href="../../../wtm/index.en.html#example-title">WTM search example</a>.</figcaption>
+        </figure>
+        <section aria-labelledby="baseline-title">
+          <h2 id="baseline-title">Generate Baseline Response</h2>
+          <p>First, draft an annotation from the image. Suppose the AI writes, “A dog is throwing a note into a trash can, and the text above reads ‘Thanks for your suggestion.’” The dog’s action and the caption can be checked separately.</p>
+        </section>
+        <section aria-labelledby="plan-title">
+          <h2 id="plan-title">Plan Verifications</h2>
+          <p>Turn the draft into questions that the image can answer. “What is the dog doing with its hands, and where is the note?” “What does the text at the top of the image actually say?”</p>
+        </section>
+        <section aria-labelledby="execute-title">
+          <h2 id="execute-title">Execute Verifications</h2>
+          <p>WTM makes a fresh Sol call with the original image, the questions, and any available source material. In this example, the verifier answers, “The dog has its hands clasped, and the note is already in the trash can beside it. The Chinese caption reads <span lang="zh-Hant">真的很感謝您能分享那寶貴的意見</span>, meaning ‘Thank you so much for sharing your valuable opinion.’”</p>
+        </section>
+        <section aria-labelledby="final-title">
+          <h2 id="final-title">Generate Final Verified Response</h2>
+          <p>Use those answers to revise the draft. “The dog clasps its hands. A note representing someone’s opinion is already in the trash can, and the caption says, ‘Thank you so much for sharing your valuable opinion.’” You can use the meme as a sarcastic reply to unsolicited feedback, such as when a friend says, “That meme of yours is a little outdated.”</p>
+        </section>
+        <p>The paper evaluates CoVe on tasks including text question answering and long-form generation. <a href="#ref-cove">[1]</a> WTM adapts the method for image annotation and checks the complete revised annotation before indexing it. <a href="../../../wtm/index.en.html#architecture-title">Return to WTM’s search and indexing workflow</a>.</p>
+      </div>
+      <footer class="detail-footer" aria-labelledby="references-title">
+        <h2 id="references-title">References</h2>
+        <p id="ref-cove">[1] S. Dhuliawala, M. Komeili, J. Xu, R. Raileanu, X. Li, A. Celikyilmaz, and J. Weston, “Chain-of-Verification Reduces Hallucination in Large Language Models,” in <cite>Findings of the Association for Computational Linguistics: ACL 2024</cite>, Bangkok, Thailand, Aug. 2024, pp. 3563–3578, doi: <a class="entry-link" href="https://doi.org/10.18653/v1/2024.findings-acl.212">10.18653/v1/2024.findings-acl.212</a>. <a class="entry-link" href="https://aclanthology.org/2024.findings-acl.212.pdf">Paper PDF</a></p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

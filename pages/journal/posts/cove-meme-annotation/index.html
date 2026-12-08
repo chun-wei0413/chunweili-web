@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <!-- layout:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <link rel="icon" href="../../../../shared/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../shared/site.css">
+  <link rel="alternate" hreflang="zh-Hant" href="./index.html">
+  <link rel="alternate" hreflang="en" href="./index.en.html">
+  <script src="../../../../shared/language-navigation.js" defer></script>
+  <!-- /layout:head -->
+  <title>用一張梗圖看懂 CoVe 的四個查證步驟 | Frank Li</title>
+  <link rel="stylesheet" href="../../../../shared/detail.css">
+  <link rel="stylesheet" href="../../journal.css">
+  <link rel="stylesheet" href="../../../../shared/image-preview.css">
+  <script src="../../../../shared/image-preview.js" defer></script>
+</head>
+<body>
+  <!-- layout:sidebar -->
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <aside class="sidebar">
+    <a class="site-brand" href="../../../../index.html" aria-label="Frank Li 的個人網站首頁">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span><strong>Frank Li</strong><small>個人網站</small></span>
+    </a>
+    <nav class="side-nav" aria-label="主要導覽">
+      <a class="nav-link" href="../../../../index.html"><span class="nav-icon" aria-hidden="true">⌂</span>主頁</a>
+      <a class="nav-link active" href="../../index.html"><span class="nav-icon" aria-hidden="true">▤</span>研究日誌</a>
+    </nav>
+    <nav class="language-nav" aria-label="網站語言">
+      <a href="./index.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">中文</a>
+      <a href="./index.en.html" lang="en" hreflang="en">English</a>
+    </nav>
+  </aside>
+  <!-- /layout:sidebar -->
+  <main id="main" class="page-content">
+    <article class="detail-article journal-article">
+      <a class="entry-link" href="../../index.html">← 返回研究日誌</a>
+      <header>
+        <p class="overline">研究日誌 · AI 應用</p>
+        <h1>用一張梗圖看懂 CoVe 的四個查證步驟</h1>
+        <p class="detail-meta">李俊威 · <time datetime="2026-12-08">2026 年 12 月 8 日</time></p>
+      </header>
+      <div class="article-body">
+        <p>為了減少 AI 在梗圖標註時產生的幻覺，WTM 在建立搜尋索引前引入 <strong>Chain-of-Verification（CoVe）</strong>，讓模型獨立查證初稿中的主張，再依查證結果修訂標註。<a href="#ref-cove">[1]</a> 如果標註寫進原圖沒有的文字，梗圖就可能出現在不相關的搜尋結果中。以下用一張狗狗與垃圾桶的梗圖和一份假想初稿，示範 CoVe 的四個步驟。</p>
+        <figure class="journal-image journal-image--compact">
+          <a href="./assets/image.jpg" data-image-preview><img src="./assets/image.jpg" alt="一隻狗狗雙手交握，旁邊的垃圾桶裡有一張代表對方意見的紙條。上方是一句客氣的道謝。" width="640" height="480" loading="lazy"></a>
+          <figcaption>同一個梗圖也出現在 <a href="../../../wtm/index.html#example-title">WTM 的搜尋示例</a>。</figcaption>
+        </figure>
+        <section aria-labelledby="baseline-title">
+          <h2 id="baseline-title" lang="en">Generate Baseline Response</h2>
+          <p>先看圖寫初稿。假設 AI 寫成「一隻狗正把紙條丟進垃圾桶，上方寫著『謝謝你的建議』。」狗狗的動作和圖片上的文字可以分開查證。</p>
+        </section>
+        <section aria-labelledby="plan-title">
+          <h2 id="plan-title" lang="en">Plan Verifications</h2>
+          <p>把初稿拆成可以從畫面回答的問題。「狗狗的雙手在做什麼，紙條在哪裡？」「圖片上方實際寫了什麼？」</p>
+        </section>
+        <section aria-labelledby="execute-title">
+          <h2 id="execute-title" lang="en">Execute Verifications</h2>
+          <p>WTM 另開一次 Sol 呼叫，提供原圖、查證問題和可用來源。這個例子的查證結果是「狗狗雙手交握，紙條已經在旁邊的垃圾桶裡。圖片上方寫著『真的很感謝您能分享那寶貴的意見』。」</p>
+        </section>
+        <section aria-labelledby="final-title">
+          <h2 id="final-title" lang="en">Generate Final Verified Response</h2>
+          <p>把初稿和查證回答一起比對，修訂成「狗狗雙手交握，代表對方意見的紙條已經在垃圾桶裡。上方寫著『真的很感謝您能分享那寶貴的意見』。」這張圖可用來揶揄不請自來的評論，像是朋友突然說「你這個梗圖有點過時」，就可以用它回覆。</p>
+        </section>
+        <p>論文在文字問答與長文生成等任務評估 CoVe。<a href="#ref-cove">[1]</a> WTM 把流程用在看圖標註，並在定稿後另做整份驗收，通過才進入搜尋索引。<a href="../../../wtm/index.html#architecture-title">返回 WTM 的搜尋與建索引架構</a>。</p>
+      </div>
+      <footer class="detail-footer" aria-labelledby="references-title">
+        <h2 id="references-title">參考資料</h2>
+        <p id="ref-cove" lang="en">[1] S. Dhuliawala, M. Komeili, J. Xu, R. Raileanu, X. Li, A. Celikyilmaz, and J. Weston, “Chain-of-Verification Reduces Hallucination in Large Language Models,” in <cite>Findings of the Association for Computational Linguistics: ACL 2024</cite>, Bangkok, Thailand, Aug. 2024, pp. 3563–3578, doi: <a class="entry-link" href="https://doi.org/10.18653/v1/2024.findings-acl.212">10.18653/v1/2024.findings-acl.212</a>. <a class="entry-link" href="https://aclanthology.org/2024.findings-acl.212.pdf">Paper PDF</a></p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

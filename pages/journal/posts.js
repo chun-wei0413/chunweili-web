@@ -1,5 +1,19 @@
 const journalPosts = [
   {
+    "slug": "cove-meme-annotation",
+    "date": "2026-12-08",
+    "en": {
+      "title": "How CoVe Checks a Meme Annotation",
+      "category": "Applied AI",
+      "description": "A meme with a dog and a trash can shows how WTM checks an imagined draft, corrects the annotation, and reviews it before indexing."
+    },
+    "zh-Hant": {
+      "title": "用一張梗圖看懂 CoVe 的四個查證步驟",
+      "category": "AI 應用",
+      "description": "用狗狗與垃圾桶的梗圖，看 WTM 如何查證假想初稿、修正標註，並在建索引前做驗收。"
+    }
+  },
+  {
     "slug": "go-composition",
     "date": "2026-12-04",
     "en": {
