@@ -75,15 +75,16 @@
           <p>I designed the search pipeline to run BGE‑M3 semantic retrieval alongside BM25 keyword retrieval. Convex Fusion normalizes the scores from each method, adds them with weights, and ranks the results by their combined scores. I also designed a batch workflow that independently verifies, revises, and reviews each meme’s complete annotation, including its humor, image text, and use cases. Items that pass can be approved and indexed. Items with unresolved issues are held for review.</p>
           <figure class="wtm-architecture">
             <a href="./assets/wtm-architecture.en.png" data-image-preview>
-              <img src="./assets/wtm-architecture-preview.en.webp" alt="WTM meme search and indexing workflow" width="1533" height="1113" loading="lazy">
+              <img src="./assets/wtm-architecture-preview.en.webp" alt="WTM meme search and indexing workflow" width="1533" height="1223" loading="lazy">
             </a>
-            <figcaption>Search matches both meaning and keywords. The indexing workflow adds verified meme annotations to that same search index. <span>Select the image to enlarge it.</span></figcaption>
+            <figcaption>Search matches both meaning and keywords. After approval, the system uses BGE‑M3 to convert the annotation text to a vector, then writes both the text and the vector to the search index. <span>Select the image to enlarge it.</span></figcaption>
           </figure>
           <details class="wtm-workflow">
             <summary>Read the workflow in text</summary>
             <ol>
               <li>Search with a description. WTM scales the semantic and keyword scores separately to 0–1, adds them with weights, and ranks the results by the combined score.</li>
-              <li>Prepare new memes for search. The batch workflow drafts annotations, verifies them independently, and reviews each meme’s complete annotation after revision. Only items that pass review and are approved enter the index.</li>
+              <li>Annotate new memes. The batch workflow drafts and independently verifies each annotation, then revises and reviews it in full before approval.</li>
+              <li>Text embedding (BGE‑M3). Convert the approved annotation text to a vector, then write both the text and the vector to the search index.</li>
             </ol>
           </details>
           <p>WTM adapts CoVe to verify meme annotations. <a class="entry-link" href="../journal/posts/cove-meme-annotation/index.en.html">See CoVe’s four steps in one meme example ↗</a></p>

@@ -75,15 +75,16 @@
           <p>我設計的搜尋流程使用 BGE‑M3 做語意檢索、用 BM25 做關鍵字檢索，再透過 Convex Fusion 將兩路分數各自正規化、加權相加，依合併後的分數排序。我也設計了批次標註流程，逐張查證、修訂和驗收新圖的完整標註，包括笑點、圖中文字與使用情境。通過驗收的項目可核准並寫入搜尋索引，有疑點的項目留待覆核。</p>
           <figure class="wtm-architecture">
             <a href="./assets/wtm-architecture.zh-TW.png" data-image-preview>
-              <img src="./assets/wtm-architecture-preview.zh-TW.webp" alt="WTM 梗圖搜尋與建索引流程" width="1533" height="1113" loading="lazy">
+              <img src="./assets/wtm-architecture-preview.zh-TW.webp" alt="WTM 梗圖搜尋與建索引流程" width="1533" height="1223" loading="lazy">
             </a>
-            <figcaption>搜尋同時比對意思和關鍵字，建索引則把驗收後的梗圖標註寫入同一份搜尋索引。 <span>點圖可放大預覽。</span></figcaption>
+            <figcaption>搜尋同時比對語意與關鍵字。標註核准後，系統先用 BGE‑M3 將標註文字轉成向量，再把文字和向量一起寫入搜尋索引。 <span>點圖可放大預覽。</span></figcaption>
           </figure>
           <details class="wtm-workflow">
             <summary>閱讀文字版流程</summary>
             <ol>
               <li>用自己的話搜尋。系統各自將語意分數和關鍵字分數縮放到 0–1，再加權相加，以合併分數排序。</li>
-              <li>讓新圖可以被搜尋。批次流程先產生標註，再獨立查證、修訂並逐張驗收完整標註。只有通過驗收並核准的項目才會進入索引。</li>
+              <li>為新圖產生標註。批次流程會獨立查證、修訂並逐張驗收完整標註，通過後才核准。</li>
+              <li>文字嵌入（BGE‑M3）。把核准後的標註文字轉成向量，再將文字和向量一起寫入搜尋索引。</li>
             </ol>
           </details>
           <p>我在梗圖標註中採用了 CoVe 的查證流程。<a class="entry-link" href="../journal/posts/cove-meme-annotation/index.html">CoVe 的四個步驟，從一張梗圖看懂 ↗</a></p>
